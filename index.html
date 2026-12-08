@@ -32,6 +32,13 @@ h3{font-size:22px}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
 .btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--y)}
 .btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cy);outline-offset:3px}
+.reel{margin-top:22px;position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--line),0 30px 80px -30px rgba(255,90,31,.35)}
+.reel video{width:100%;height:100%;object-fit:cover}
+.reel-play{position:absolute;inset:0;display:grid;place-items:center;border:0;padding:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.55));cursor:pointer;color:var(--ink)}
+.reel-play span{display:grid;place-items:center;width:clamp(64px,8vw,92px);aspect-ratio:1;border-radius:50%;background:var(--y);box-shadow:0 0 0 10px rgba(242,194,48,.22);transition:transform .2s}
+.reel-play:hover span{transform:scale(1.07)}
+.reel-play em{position:absolute;left:18px;bottom:14px;font:800 14px Manrope,sans-serif;font-style:normal;letter-spacing:.02em}
+.reel.on .reel-play{display:none}
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap;padding-inline:max(5vw,16px);max-width:none}
@@ -376,7 +383,7 @@ input,textarea{cursor:text}
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top">ARAVINTH <span>CUTS</span></a>
-  <div class="links"><a href="#work">Work</a><a href="#case">Case study</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#about">About</a></div>
+  <div class="links"><a href="#showreel">Showreel</a><a href="#work">Work</a><a href="#case">Case study</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#about">About</a></div>
   <a class="btn" href="#contact">Let's edit</a>
 </div></nav>
 
@@ -411,6 +418,16 @@ input,textarea{cursor:text}
     </div>
   </div></div>
 </header>
+
+<section class="band" id="showreel"><div class="wrap">
+  <h2>Showreel</h2>
+  <p class="lead">One minute on how it works: see my work, book an edit, send your footage.</p>
+  <div class="reel">
+    <video id="reelv" preload="none" playsinline poster="p/showreel.jpg" src="v/showreel.mp4"></video>
+    <button class="reel-play" type="button" aria-label="Play showreel with sound"><span><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#120f08"/></svg></span><em>Watch with sound · 1:01</em></button>
+  </div>
+  <script>(()=>{const r=document.currentScript.previousElementSibling,v=r.querySelector('video');r.querySelector('button').onclick=()=>{r.classList.add('on');v.controls=true;v.muted=false;v.play()}})()</script>
+</div></section>
 
 
 <section class="band" id="work"><div class="wrap">
