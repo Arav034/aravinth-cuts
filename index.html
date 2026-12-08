@@ -222,10 +222,23 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 /* about */
 #about{border-top:1px solid var(--line)}
 .about{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:center}
-.about .thumb{aspect-ratio:9/16;border-radius:14px;max-width:250px;justify-self:end;width:100%}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.about .me{display:block;aspect-ratio:4/5;height:auto;border-radius:18px;max-width:300px;justify-self:end;width:100%;object-fit:cover;border:1px solid var(--line);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.skills{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;align-items:center;margin-top:22px}
+.skills>b{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
-@media(max-width:700px){.about{grid-template-columns:110px minmax(0,1fr);align-items:start;gap:16px}.about .thumb{max-width:none;justify-self:stretch}.about h2{font-size:30px}}
+@media(max-width:700px){
+.about{grid-template-columns:118px minmax(0,1fr);grid-template-areas:"img head" "text text" "skills skills";align-items:center;gap:16px 18px}
+.about>div{display:contents}
+.about .me{grid-area:img;max-width:none;justify-self:stretch;border-radius:14px}
+.about h2{grid-area:head;font-size:clamp(30px,9vw,40px);line-height:1.02;margin:0}
+.about .lead{grid-area:text;margin:0}
+.skills{grid-area:skills;grid-template-columns:1fr;gap:10px;margin-top:4px}
+.skills>b{margin-top:6px}
+.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chips.tools{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chips span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 10px;font-size:14px;line-height:1.2;border-radius:12px;background:var(--bg2)}
+}
 /* contact */
 /* FAQ */
 .faqw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -464,11 +477,11 @@ input,textarea{cursor:text}
 
 
 <section class="band" id="about"><div class="wrap about">
-  <div class="thumb" data-id="day3"><img src="p/day3.jpg" alt="Aravinth in his Day 3 vlog" loading="lazy"><span class="play"></span></div>
+  <img class="me" src="p/about.jpg?v=2" alt="Illustrated portrait of Aravinth with Premiere Pro and After Effects icons" width="720" height="900" loading="lazy">
   <div>
     <h2>Hi, I'm Aravinth</h2>
     <p class="lead">I'm a freelance video editor, and I document my journey in public, one day at a time. I edit reels for brands, doctors and creators in Tamil and English, and I care about the little things: the cut on the beat, the caption that lands on the right word, the graphic that makes the point click.</p>
-    <div class="chips"><span>Premiere Pro</span><span>After Effects</span><span>CapCut</span><span>Tamil &amp; English captions</span><span>Motion graphics</span><span>Colour &amp; grade</span><span>Sound design</span></div>
+    <div class="skills"><b>Tools</b><div class="chips tools"><span>Premiere Pro</span><span>After Effects</span><span>CapCut</span></div><b>Skills</b><div class="chips"><span>Tamil &amp; English captions</span><span>Motion graphics</span><span>Colour &amp; grade</span><span>Sound design</span></div></div>
   </div>
 </div></section>
 
