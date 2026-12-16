@@ -186,6 +186,8 @@ nav .btn{min-height:40px;padding:0 18px;font-size:15px}
 .ring .rc .meta{padding:10px 12px 12px}
 .ring .rc .meta p{display:none}
 .ring .rc h3{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* reel cards: title and client stay on one line so every card is the same height */
+.row.tall .card h3,.row.tall .card .meta small,.ring .rc .meta small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ringst.grab{cursor:grabbing}
 .card{display:flex;flex-direction:column;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;padding:0;color:inherit;font:inherit;width:100%}
 .thumb{position:relative;background:#000;overflow:hidden}
@@ -563,14 +565,14 @@ const W=[
  {id:"thor",t:"Thor edit",c:"Cinematic",cl:"Fan edit",d:"Lightning-charged fan edit with electric glow effects and a logo sting.",w:1,len:38},
  {id:"car",t:"BMW M4 car edit",c:"Cinematic",cl:"Car edit",d:"Moody black-and-white grade, headlight details and cuts timed to every beat.",w:1,len:21},
  {id:"scene",t:"Aravinth: editor intro",c:"Cinematic",cl:"Personal brand",d:"Fire, shattered glass and a CUT title slam. My own intro, built for impact.",w:1,len:17},
- {id:"james",t:"James Dental Clinic reel",c:"Client reels",cl:"James Dental Clinic",d:"Talking-head clinic reel with word-by-word Tanglish captions, a map pin and review cards.",len:55},
- {id:"gks1",t:"GKS Gardens venue reel",c:"Client reels",cl:"GKS Gardens",d:"Wedding venue tour, from the hall and lit gardens to the stage, ending on a gold logo reveal.",len:46},
- {id:"civil",t:"Zencrete concrete work reel",c:"Ads & promos",cl:"Zencrete Civil Solution",d:"Floor-concreting site footage cut into a quick split-screen promo with a branded end card.",len:27},
- {id:"salon",t:"Salon 149 walkthrough",c:"Ads & promos",cl:"Salon 149",d:"Presenter-led tour of a new salon: storefront, products, spa chairs and a logo close.",len:65},
- {id:"doctor",t:"Altius Hospitals: gallstones",c:"Client reels",cl:"Altius Hospitals",d:"Surgeon explainer on silent gallstones, with keyword captions and pop-up visual cards.",len:62},
- {id:"gym",t:"Gym promo reel",c:"Ads & promos",cl:"Gym promo",d:"High-energy workout reel with neon grade and quick beat cuts.",len:21},
- {id:"egg",t:"Egg nutrition explainer",c:"Client reels",cl:"Health creator",d:"Talking-head reel cut with anatomy and cholesterol graphics.",len:96},
- {id:"rcp2",t:"RCP Hospital reel 2",c:"Client reels",cl:"RCP Hospital",d:"Iron in pregnancy, with pop-up cards and a veg iron sources chart.",len:76},
+ {id:"james",t:"James Clinic",c:"Client reels",cl:"Dental clinic",d:"Talking-head clinic reel with word-by-word Tanglish captions, a map pin and review cards.",len:55},
+ {id:"gks1",t:"GKS Gardens",c:"Client reels",cl:"Wedding venue",d:"Wedding venue tour, from the hall and lit gardens to the stage, ending on a gold logo reveal.",len:46},
+ {id:"civil",t:"Zencrete Civil",c:"Ads & promos",cl:"Construction",d:"Floor-concreting site footage cut into a quick split-screen promo with a branded end card.",len:27},
+ {id:"salon",t:"Salon 149",c:"Ads & promos",cl:"Salon",d:"Presenter-led tour of a new salon: storefront, products, spa chairs and a logo close.",len:65},
+ {id:"doctor",t:"Altius",c:"Client reels",cl:"Hospital",d:"Surgeon explainer on silent gallstones, with keyword captions and pop-up visual cards.",len:62},
+ {id:"gym",t:"Gym promo",c:"Ads & promos",cl:"Fitness",d:"High-energy workout reel with neon grade and quick beat cuts.",len:21},
+ {id:"egg",t:"Egg nutrition",c:"Client reels",cl:"Health creator",d:"Talking-head reel cut with anatomy and cholesterol graphics.",len:96},
+ {id:"rcp2",t:"RCP Hospital",c:"Client reels",cl:"Hospital",d:"Iron in pregnancy, with pop-up cards and a veg iron sources chart.",len:76},
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const mmss=s=>Math.floor(s/60)+":"+String(Math.round(s%60)).padStart(2,"0");
