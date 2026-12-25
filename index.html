@@ -558,13 +558,11 @@ input,textarea{cursor:text}
 <script>
 {
 const W=[
+ {id:"annakiliye",t:"Annakiliye lyric video",c:"Motion graphics",cl:"Lyric video",d:"Music-app style intro with an animated cursor, then a fantasy story with synced Tanglish lyrics.",w:1,len:66},
  {id:"spider",t:"Spider-Man edit",c:"Cinematic",cl:"Fan edit",d:"Beat-synced cinematic edit with grade, glow rings and kinetic type.",w:1,len:33},
- {id:"fafa",t:"Birthday title edit",c:"Motion graphics",cl:"Birthday wish",d:"Happy Birthday edit with kinetic blackletter titles, mandala backgrounds and photo cut-outs.",w:1,len:24},
- {id:"intro",t:"Name title reveal",c:"Motion graphics",cl:"Personal brand",d:"A particle silhouette that resolves into a gritty gold title.",w:1,len:22},
  {id:"bgmi",t:"BGMI account store ad",c:"Ads & promos",cl:"Game account store",d:"Fast-paced promo with 3D titles, offer callouts and in-game footage.",w:1,len:47},
- {id:"thor",t:"Thor edit",c:"Cinematic",cl:"Fan edit",d:"Lightning-charged fan edit with electric glow effects and a logo sting.",w:1,len:38},
- {id:"car",t:"BMW M4 car edit",c:"Cinematic",cl:"Car edit",d:"Moody black-and-white grade, headlight details and cuts timed to every beat.",w:1,len:21},
- {id:"scene",t:"Aravinth: editor intro",c:"Cinematic",cl:"Personal brand",d:"Fire, shattered glass and a CUT title slam. My own intro, built for impact.",w:1,len:17},
+ {id:"intro",t:"Name title reveal",c:"Motion graphics",cl:"Personal brand",d:"A particle silhouette that resolves into a gritty gold title.",w:1,len:22},
+ {id:"fafa",t:"Birthday title edit",c:"Motion graphics",cl:"Birthday wish",d:"Happy Birthday edit with kinetic blackletter titles, mandala backgrounds and photo cut-outs.",w:1,len:24},
  {id:"james",t:"James Clinic",c:"Client reels",cl:"Dental clinic",d:"Talking-head clinic reel with word-by-word Tanglish captions, a map pin and review cards.",len:55},
  {id:"gks1",t:"GKS Gardens",c:"Client reels",cl:"Wedding venue",d:"Wedding venue tour, from the hall and lit gardens to the stage, ending on a gold logo reveal.",len:46},
  {id:"civil",t:"Zencrete Civil",c:"Ads & promos",cl:"Construction",d:"Floor-concreting site footage cut into a quick split-screen promo with a branded end card.",len:27},
@@ -642,7 +640,7 @@ addEventListener("resize",navSync);
  grid.addEventListener("pointerout",e=>{const c=e.target.closest(".row>.card");if(c&&!c.contains(e.relatedTarget))clearTimeout(ht);});}
 grid.addEventListener("pointerover",e=>{const c=e.target.closest(".card");if(!c||c.querySelector("video")||e.pointerType!=="mouse")return;
  const img=c.querySelector("img"),v=document.createElement("video");
- v.poster=img.src;v.muted=true;v.loop=true;v.playsInline=true;v.preload="auto";v.src="v/"+(["spider","bgmi","car","thor","fafa","intro","scene"].includes(c.dataset.id)?"pv-":"")+c.dataset.id+".mp4";
+ v.poster=img.src;v.muted=true;v.loop=true;v.playsInline=true;v.preload="auto";v.src="v/"+(["annakiliye","spider","bgmi","fafa","intro"].includes(c.dataset.id)?"pv-":"")+c.dataset.id+".mp4";
  v.addEventListener("playing",()=>{if(v.isConnected)img.style.opacity=0;},{once:true});
  c.querySelector(".thumb").prepend(v);v.play().catch(()=>{});});
 grid.addEventListener("pointerout",e=>{const c=e.target.closest(".card");if(!c||c.contains(e.relatedTarget))return;const v=c.querySelector("video");if(v){v.pause();v.remove();c.querySelector("img").style.opacity=1;}});
@@ -670,7 +668,7 @@ const io2=new IntersectionObserver(e=>{atContact=e[0].isIntersecting;upd();});io
 /* player */
 const dlg=document.getElementById("dlg"),pv=document.getElementById("pv");
 // full-quality originals live in the GitHub Release "videos"; the small copies in v/ are the fallback
-const REL="https://github.com/Arav034/aravinth-cuts/releases/download/videos/", HQ=["intro","thor","fafa","spider","bgmi","car","scene","james","gks1","civil","salon","doctor","gym","egg","rcp2"];
+const REL="https://github.com/Arav034/aravinth-cuts/releases/download/videos/", HQ=["annakiliye","intro","fafa","spider","bgmi","james","gks1","civil","salon","doctor","gym","egg","rcp2"];
 const open=id=>{const x=by(id);if(!x)return;const hq=REL&&HQ.includes(id);pv.onerror=hq?()=>{pv.onerror=null;pv.src="v/"+id+".mp4";pv.play().catch(()=>{});}:null;pv.src=hq?REL+id+".mp4":"v/"+id+".mp4";pv.poster="p/"+id+".jpg";
  document.getElementById("pt").textContent=x.t;document.getElementById("pc").textContent=x.cl+" · "+mmss(x.len);
  dlg.showModal();pv.play().catch(()=>{});};
